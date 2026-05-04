@@ -1,0 +1,128 @@
+// Zed settings
+//
+// For information on how to configure Zed, see the Zed
+// documentation: https://zed.dev/docs/configuring-zed
+//
+// To see all of Zed's default settings without changing your
+// custom settings, run `zed: open default settings` from the
+// command palette
+
+{
+  "enable_language_server": false,
+  "git": {
+    "inline_blame": {
+      "show_commit_summary": false,
+      "enabled": false,
+    },
+    "branch_picker": {
+      "show_author_name": false,
+    },
+    "blame": {
+      "show_avatar": true,
+    },
+  },
+  "buffer_line_height": "standard",
+  "buffer_font_size": 14.0,
+  "buffer_font_weight": 390.0,
+  "buffer_font_family": "Fira Mono",
+  "agent_ui_font_size": 14.0,
+  "ui_font_weight": 580.0,
+  "cursor_shape": "block",
+  "ui_font_family": "JetBrains Mono",
+  "context": "ProjectPanel",
+  "use_key_equivalents": true,
+  "bindings": {
+    "cmd-backspace": ["project_panel::Trash", { "skip_prompt": false }],
+  },
+  "edit_predictions": {
+    "provider": "zed",
+    "mode": "eager",
+    "copilot": {
+      "proxy": null,
+      "proxy_no_verify": null,
+      "enterprise_uri": null,
+    },
+    "enabled_in_text_threads": false,
+  },
+  "show_edit_predictions": false,
+
+  "languages": {
+    "Python": {
+      "format_on_save": "on",
+      "show_edit_predictions": false,
+    },
+    "OCaml": {
+      "format_on_save": "on",
+      "show_edit_predictions": false,
+    },
+    "Rust": {
+      "format_on_save": "on",
+      "show_edit_predictions": false,
+      "language_servers": ["rust-analyzer"],
+    },
+
+    "C++": {
+      "indent_guides": {
+        "background_coloring": "disabled",
+        "line_width": 2,
+        "active_line_width": 2,
+        "coloring": "indent_aware",
+      },
+      "hard_tabs": false,
+      "soft_wrap": "preferred_line_length",
+      "preferred_line_length": 120,
+      "format_on_save": "on",
+      "language_servers": ["clangd"],
+      "formatter": {
+        "external": {
+          "command": "clang-format",
+          "arguments": ["--assume-filename", "{buffer_path}"],
+        },
+      },
+      "tab_size": 4,
+    },
+  },
+
+  "icon_theme": {
+    "mode": "system",
+    "light": "Zed (Default)",
+    "dark": "Zed (Default)",
+  },
+
+  "agent": {
+    "play_sound_when_agent_done": true,
+    "default_model": {
+      "provider": "zed.dev",
+      "model": "claude-sonnet-4",
+    },
+  },
+
+  "base_keymap": "JetBrains",
+  "vim_mode": false,
+  "ui_font_size": 14.0,
+  "theme": {
+    "mode": "dark",
+    "light": "Gruvbox Light Hard",
+    "dark": "Gruvbox Dark Hard",
+  },
+
+  "project_panel": {
+    "dock": "left",
+  },
+
+  "terminal": {
+    "dock": "bottom",
+  },
+
+  "lsp": {
+    "clangd": {
+      "binary": {
+        "path": "/usr/bin/clangd",
+        "arguments": [
+          "--compile-commands-dir=.",
+          "--query-driver=/usr/bin/c++",
+        ],
+      },
+    },
+  },
+}
